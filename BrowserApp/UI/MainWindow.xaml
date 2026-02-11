@@ -1,0 +1,40 @@
+<Window x:Class="BrowserApp.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BrowserApp.UI"
+        xmlns:wpf="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        mc:Ignorable="d"
+        Title="BrowserApp" Height="900" Width="1400"
+        Background="#202124">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="26" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="8">
+            <Button x:Name="BackButton" Content="←" Width="32" Margin="0,0,4,0" Click="BackButton_Click" />
+            <Button x:Name="ForwardButton" Content="→" Width="32" Margin="0,0,4,0" Click="ForwardButton_Click" />
+            <Button x:Name="ReloadButton" Content="⟳" Width="32" Margin="0,0,4,0" Click="ReloadButton_Click" />
+            <Button x:Name="NewTabButton" Content="+" Width="32" Margin="0,0,4,0" Click="NewTabButton_Click" />
+            <Button x:Name="BookmarkButton" Content="☆" Width="32" Margin="0,0,4,0" Click="BookmarkButton_Click" />
+            <Button x:Name="IncognitoButton" Content="🕶" Width="40" Margin="0,0,4,0" Click="IncognitoButton_Click" />
+            <TextBox x:Name="AddressBar"
+                     KeyDown="AddressBar_KeyDown"
+                     VerticalContentAlignment="Center"
+                     Height="32"
+                     FontSize="14" />
+        </DockPanel>
+
+        <TabControl x:Name="Tabs" Grid.Row="1" Background="#2C2D30" Foreground="White" />
+
+        <StatusBar Grid.Row="2">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Ready" />
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
